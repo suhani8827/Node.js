@@ -1,0 +1,43 @@
+<script>
+    //step 1:Promise function
+    function loadData() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                //resolve hone par result bhejte h 
+               
+                    resolve("Data loaded successfully");
+
+                    //agar error chaiye to yeh line likh sakte ho:
+                    //reject("Error loading data");
+                
+            }, 3000);
+        });
+    }
+
+    //step: 2 .then() and catch() method use karna
+    loadData()
+        .then(result => {
+            console.log("Then block:", result);
+        })
+        .catch(error => {
+            console.log("Catch block:", error);
+        });
+
+    //step: 3 .async and await use karna
+    async function fetchData() {
+    console.log("⏳ Waiting for data...");
+
+    try {
+      const result = await loadData(); // yeh line rukegi jab tak promise resolve na ho
+      console.log("👉 Await result:", result);
+      console.log("hello")
+    } catch (err) {
+      console.log("👉 Error:", err);
+    }
+  }
+
+  fetchData();
+
+  console.log("hello gwalior")
+
+</script>
